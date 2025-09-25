@@ -43,26 +43,32 @@ const config = createConfig({
   ],
 });
 
+const deployContracts = {
+  nft: "0xEcd0D12E21805803f70de03B72B1C162dB0898d9",
+  myToten: "0xc2CC8Ae6729C6bdAdb97a94275A588C7Ce5E2D61",
+  hardhat_local_contract: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+}
+
 const contractInfo = [
   {
     id: 1,
     name: "Ethereum",
-    contractAddress: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    contractAddress: deployContracts.myToten,
   },
   {
-    id: 5,
+    id: 11155111,
     name: "Sepolia",
-    contractAddress: "0x418325c3979b7f8a17678ec2463a74355bdbe72c",
+    contractAddress: deployContracts.myToten,
   },
   {
     id: 137,
     name: "Polygon",
-    contractAddress: "0x418325c3979b7f8a17678ec2463a74355bdbe72c",
+    contractAddress: deployContracts.myToten,
   },
   {
     id: hardhat.id,
     name: "Hardhat",
-    contractAddress: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    contractAddress: deployContracts.hardhat_local_contract,
   },
 ];
 
@@ -75,9 +81,8 @@ const CallTest = () => {
     args: [account?.address as `0x${string}`],
   });
   const { writeContract: mintNFT } = useWriteMyTokenMint();
-
+  
   useWatchContractEvent({
-    address: "0xEcd0D12E21805803f70de03B72B1C162dB0898d9",
     abi: [
       {
         anonymous: false,
@@ -99,9 +104,10 @@ const CallTest = () => {
         type: "event",
       },
     ],
+    address: deployContracts.myToten as `0x${string}`,
     eventName: "Minted",
     onLogs() {
-      message.success("new minted!");
+      message.success("Watch new minted!");
     },
   });
 
@@ -115,7 +121,7 @@ const CallTest = () => {
               address: contractInfo.find((item) => item.id === chain?.id)
                 ?.contractAddress as `0x${string}`,
               args: [BigInt(1)],
-              value: parseEther("0.01"),
+              // value: parseEther("0.01"),
             },
             {
               onSuccess: () => {
@@ -144,11 +150,8 @@ export default function Web3() {
       }}
       chains={[Sepolia, Polygon, Hardhat]}
     >
-      <Address format address="0xEcd0D12E21805803f70de03B72B1C162dB0898d9" />
-      <NFTCard
-        address="0xEcd0D12E21805803f70de03B72B1C162dB0898d9"
-        tokenId={641}
-      />
+      <Address format address={deployContracts.nft} />
+      <NFTCard address={deployContracts.nft} tokenId={641} />
       <Connector>
         <ConnectButton />
       </Connector>

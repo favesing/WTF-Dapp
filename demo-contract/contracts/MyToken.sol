@@ -14,7 +14,7 @@ contract MyToken is ERC721, Ownable {
 
   function mint(uint256 quantity) public payable {
     require(quantity == 1, "quantity must be 1");
-    require(msg.value == 0.01 ether, "must pay 0.01 ether");
+    //require(msg.value == 0.01 ether, "must pay 0.01 ether");
     uint256 tokenId = _nextTokenId++;
     _mint(msg.sender, tokenId);
   }

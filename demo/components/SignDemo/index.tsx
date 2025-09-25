@@ -16,6 +16,7 @@ const SignDemo: React.FC = () => {
       });
       await checkSignature({
         address: account?.address,
+        message,
         signature,
       });
     } catch (error: any) {
@@ -24,9 +25,8 @@ const SignDemo: React.FC = () => {
     setSignLoading(false);
   };
 
-  const checkSignature = async (params: {
-    address?: string;
-    signature: string;
+  const checkSignature = async (
+    params: { address?: string; message: string; signature: string;
   }) => {
     try {
       const response = await fetch("/api/signatureCheck", {

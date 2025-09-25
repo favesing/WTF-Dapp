@@ -19,7 +19,7 @@ const config: HardhatUserConfig = {
   },
   etherscan: {
     apiKey: {
-      sepolia: "YOUR_ETHERSCAN_API_KEY", // 替换为你的 Etherscan API Key
+      sepolia: "ZI76WZQGPC6F3PMZ1XBEPS4D69619NFXW9", // 替换为你的 Etherscan API Key
     },
   },
 };

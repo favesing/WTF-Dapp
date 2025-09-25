@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Checkbox, Form, type FormProps, Input } from 'antd';
+import { Button, Form, type FormProps, Input, message } from 'antd';
 import { type BaseError, useSendTransaction, useWaitForTransactionReceipt} from 'wagmi';
 import { parseEther } from 'viem';
 
@@ -15,7 +15,14 @@ export const SendEth:React.FC = () => {
 
   const onFinish: FormProps<FieldType>["onFinish"] = (values) => {
     console.log('Success:', values);
-    sendTransaction({ to: values.to, value: parseEther(values.value) }) 
+    sendTransaction({ to: values.to, value: parseEther(values.value) }, {
+      onSuccess: (data) => {
+        message.info(`交易已发送，等待确认... (哈希: ${data})`);
+      },
+      onError: (error) => {
+        message.error(`发送失败: ${error.message}`);
+      }
+    }) 
   };
   
   const onFinishFailed: FormProps<FieldType>["onFinishFailed"] = (errorInfo) => {
