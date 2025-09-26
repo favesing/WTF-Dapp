@@ -72,6 +72,11 @@ describe("PoolManager", function () {
     expect(pools[1].sqrtPriceX96).to.equal(
       BigInt(encodeSqrtRatioX96(200, 1).toString())
     );
+
+    console.log(`tokenA < tokenB: ${tokenA < tokenB}`);
+    console.log(pools[0]);
+    console.log(`tokenC < tokenD: ${tokenC < tokenD}`);
+    console.log(pools[1]);
   });
 
   it("require token0 < token1", async function () {

@@ -13,11 +13,8 @@ contract PoolManager is Factory, IPoolManager {
         return pairs;
     }
 
-    function getAllPools()
-        external
-        view
-        override
-        returns (PoolInfo[] memory poolsInfo)
+    function getAllPools( 
+    ) external view override returns (PoolInfo[] memory poolsInfo)
     {
         uint32 length = 0;
         // 先算一下大小
@@ -69,8 +66,10 @@ contract PoolManager is Factory, IPoolManager {
             params.fee
         );
 
+        // 获取池子合约
         IPool pool = IPool(poolAddress);
 
+        // 获取同一交易对的数量
         uint256 index = pools[pool.token0()][pool.token1()].length;
 
         // 新创建的池子，没有初始化价格，需要初始化价格
@@ -79,6 +78,7 @@ contract PoolManager is Factory, IPoolManager {
 
             if (index == 1) {
                 // 如果是第一次添加该交易对，需要记录
+                // 交易对都一样,只是fee不同
                 pairs.push(
                     Pair({token0: pool.token0(), token1: pool.token1()})
                 );

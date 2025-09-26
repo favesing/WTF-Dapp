@@ -33,10 +33,16 @@ contract Factory is IFactory {
         return pools[token0][token1][index];
     }
 
+    /**
+    1. 检查是否已经存在交易池，如果存在则直接返回
+    2. 不存在则, 创建合约Pool放入pools
+        - 1: 不同的交易和手续费都会创建一个新交易池
+        - 2: 合约地址可预测
+    */
     function createPool(
-        address tokenA,
+        address tokenA, 
         address tokenB,
-        int24 tickLower,
+        int24 tickLower, 
         int24 tickUpper,
         uint24 fee
     ) external override returns (address pool) {

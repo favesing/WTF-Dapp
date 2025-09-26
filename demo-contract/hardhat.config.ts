@@ -1,5 +1,10 @@
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox-viem";
+import dotenv from "dotenv";
+
+dotenv.config();
+console.log(`ZAN_API_KEY: ${process.env.ZAN_API_KEY}`);
+console.log(`ETHERSCAN_API_KEY: ${process.env.ETHERSCAN_API_KEY}`);
 
 const config: HardhatUserConfig = {
   solidity: {
@@ -12,14 +17,18 @@ const config: HardhatUserConfig = {
     },
   },
   networks: {
+    localhost: {
+      url: "http://127.0.0.1:8545",
+    },
+    // 由于本地next网站并未部署, 所以暂时无法使用(请使用本地测试)
     sepolia: {
-      url: "https://api.zan.top/public/eth-sepolia", // 实际项目中需要替换为你的 ZAN 的 RPC 地址，这里用的是测试用的公共地址，可能不稳定
-      accounts: ["YOUR_PRIVATE_KEY"], // 替换为你的钱包私钥
+      url: `https://api.zan.top/node/v1/eth/sepolia/${process.env.ZAN_API_KEY}`, // 实际项目中需要替换为你的 ZAN 的 RPC 地址，这里用的是测试用的公共地址，可能不稳定
+      accounts: ["1869288b85d65db2ad0d7d81c1dfc4e830f517a355cfa447749d08174c358648"], // 替换为你的钱包私钥
     },
   },
   etherscan: {
     apiKey: {
-      sepolia: "ZI76WZQGPC6F3PMZ1XBEPS4D69619NFXW9", // 替换为你的 Etherscan API Key
+      sepolia: `${process.env.ETHERSCAN_API_KEY}`, // 替换为你的 Etherscan API Key
     },
   },
 };

@@ -56,10 +56,7 @@ contract PositionManager is IPositionManager, ERC721 {
 
     function mint(
         MintParams calldata params
-    )
-        external
-        payable
-        override
+    ) external payable override
         checkDeadline(params.deadline)
         returns (
             uint256 positionId,

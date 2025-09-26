@@ -27,6 +27,7 @@ import {
   parseBigIntToAmount,
   computeSqrtPriceLimitX96,
 } from "@/utils/common";
+import { ETH, USDC, USDT } from "@ant-design/web3-wagmi";
 
 const { Text } = Typography;
 
@@ -60,6 +61,7 @@ function Swap() {
   });
 
   useEffect(() => {
+    // 交易对去重->转换为Token->设置下拉框选项
     const options: Token[] = uniq(
       pairs.map((pair) => [pair.token0, pair.token1]).flat()
     ).map(getTokenInfo);
@@ -99,13 +101,8 @@ function Swap() {
   const publicClient = usePublicClient();
 
   const updateAmountBWithAmountA = async (value: number) => {
-    if (
-      !publicClient ||
-      !tokenAddressA ||
-      !tokenAddressB ||
-      isNaN(value) ||
-      value === 0
-    ) {
+    if (!publicClient || !tokenAddressA || !tokenAddressB || 
+      isNaN(value) || value === 0) {
       return;
     }
     if (tokenAddressA === tokenAddressB) {

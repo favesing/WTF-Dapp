@@ -12,6 +12,7 @@
   flex-direction: row;
   justify-content: space-between;
   border-bottom: 1px solid #d7e1eb;
+  font-color: #000
 }
 
 .title {

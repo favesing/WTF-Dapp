@@ -5,10 +5,10 @@ const DebugTokenModule = buildModule("DebugToken", (m) => {
     id: "DebugTokenA",
   });
   const debugTokenB = m.contract("DebugToken", ["DebugTokenB", "DTB"], {
-    id: "DebugTokenB",
+    id: "DebugTokenB"
   });
   const debugTokenC = m.contract("DebugToken", ["DebugTokenC", "DTC"], {
-    id: "DebugTokenC",
+    id: "DebugTokenC"
   });
 
   return {
