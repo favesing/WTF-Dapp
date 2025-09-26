@@ -23,7 +23,7 @@ const config: HardhatUserConfig = {
     // 由于本地next网站并未部署, 所以暂时无法使用(请使用本地测试)
     sepolia: {
       url: `https://api.zan.top/node/v1/eth/sepolia/${process.env.ZAN_API_KEY}`, // 实际项目中需要替换为你的 ZAN 的 RPC 地址，这里用的是测试用的公共地址，可能不稳定
-      accounts: ["1869288b85d65db2ad0d7d81c1dfc4e830f517a355cfa447749d08174c358648"], // 替换为你的钱包私钥
+      accounts: ["59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"], // 替换为你的钱包私钥
     },
   },
   etherscan: {
